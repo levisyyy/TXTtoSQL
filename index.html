@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文本格式转换工具</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        textarea {
+            width: 100%;
+            height: 100px;
+        }
+        button {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>文本格式转换工具</h1>
+    <textarea id="inputText" placeholder="请输入文本..."></textarea>
+    <br>
+    <button onclick="convertText()">转换</button>
+    <h2>转换结果:</h2>
+    <p id="result"></p>
+
+    <script>
+        function convertText() {
+            const input = document.getElementById('inputText').value;
+            const items = input.split(/\s+/); // 按空格或换行分割
+            const formatted = items.map(item => `"${item}"`).join(','); // 转换为 SQL IN 格式
+            document.getElementById('result').innerText = formatted;
+        }
+    </script>
+</body>
+</html>
